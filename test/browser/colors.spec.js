@@ -205,10 +205,10 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 				'background-color',
 				'rgb(255, 255, 255)',
 			);
-			await expect(page.locator('pre').first()).toBeHidden();
+			await expect(page.locator('pre').first()).toBeVisible();
 			await expect(page.locator('header')).toBeHidden();
 			await expect(page.locator('footer')).toBeHidden();
-			await expect(page.locator('micro-lighter').first()).toBeHidden();
+			await expect(page.locator('micro-lighter').first()).toBeVisible();
 			await expect(page.locator('body')).toHaveCSS('padding-top', '0px');
 		});
 	}
