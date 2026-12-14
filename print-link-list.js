@@ -162,8 +162,8 @@ function uninstallSharedStyles(document) {
  * @attr {string} heading - Heading rendered above the link list. Defaults to `Links`.
  * @attr {string} label-source - Label rendered before citation markers. Defaults to `Source`.
  *
- * @fires print-link-list:update - Fired after a successful rebuild.
- * @fires print-link-list:error - Fired when the target selector is invalid or unmatched.
+ * @fires print-link-list:update - Synchronous, bubbling, composed, noncancelable completion after a rebuild or citation relabel; detail contains destination and reference counts.
+ * @fires print-link-list:error - Synchronous, bubbling, composed, noncancelable failure after clearing output for an invalid or unmatched target; detail contains message, selector, and type.
  *
  * @csspart heading - The list heading.
  * @csspart list - The ordered list.
@@ -225,6 +225,33 @@ export class PrintLinkListElement extends HTMLElement {
 			return;
 		}
 
+		if (
+			name === 'label-source' &&
+			this._targetElement &&
+			this._targetElement ===
+				this.ownerDocument.querySelector(this.target) &&
+			!this._scheduledRefresh &&
+			!this._observer?.takeRecords().length
+		) {
+			this._disconnectObserver();
+			const markers = this._targetElement.querySelectorAll(
+				`[${MARKER_ATTRIBUTE}][${OWNER_ATTRIBUTE}="${this._owner}"]`,
+			);
+			const label = this.labelSource;
+			for (const marker of markers) {
+				if (marker.localName === 'span') {
+					const note = marker.querySelector('sup');
+					marker.replaceChildren(
+						...(label ? [`${label} `] : []),
+						note,
+					);
+				}
+			}
+			this._observeTarget();
+			this._reportUpdate(this._refs.list.children.length, markers.length);
+			return;
+		}
+
 		this.refresh();
 	}
 
@@ -279,19 +306,21 @@ export class PrintLinkListElement extends HTMLElement {
 		const references = this._collectReferences(target);
 		this._renderReferences(references);
 		this._observeTarget();
+		this._reportUpdate(
+			new Set(references.map(({ reference }) => reference.key)).size,
+			references.length,
+		);
+		return true;
+	}
+
+	_reportUpdate(destinations, references) {
 		this.dispatchEvent(
 			new CustomEvent('print-link-list:update', {
 				bubbles: true,
 				composed: true,
-				detail: {
-					destinations: new Set(
-						references.map(({ reference }) => reference.key),
-					).size,
-					references: references.length,
-				},
+				detail: { destinations, references },
 			}),
 		);
-		return true;
 	}
 
 	_upgradeProperty(property) {

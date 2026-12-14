@@ -26,7 +26,8 @@ Import the package to define `<print-link-list>` automatically:
 import '@aarongustafson/print-link-list';
 ```
 
-Or control registration yourself:
+The package also exports its class and guarded registration helper. This import
+still registers `<print-link-list>` automatically:
 
 ```js
 import {
@@ -36,6 +37,10 @@ import {
 
 definePrintLinkList();
 ```
+
+`definePrintLinkList()` returns `true` when the name is already defined or
+registration succeeds, and `false` when no browser custom-element registry is
+available. Importing `./define.js` also calls the helper automatically.
 
 To register the class under another valid custom-element name, import the
 side-effect-free implementation directly:
@@ -127,6 +132,19 @@ const processed = list.refresh();
 
 `refresh()` returns `true` when its target was found and processed, or `false` after a target error.
 
+The result is synchronous, including the corresponding update or error event.
+Every successful call reports completion, even if the references haven’t changed.
+An error clears the previous list and this instance’s markers; fix `target` or
+call `refresh()` after adding the missing target to recover.
+
+The observer watches changes inside the current target, not replacement of that
+target elsewhere in the document. Call `refresh()` after replacing it. Removing
+a connected component cancels its pending update, disconnects its observer,
+clears its list, and removes its markers and any shared styles no longer in use.
+Reconnecting it rebuilds from the current configuration. `refresh()` can also
+process a detached instance and change the source document; prefer a connected
+host so browser-managed disconnection can clean up those changes.
+
 ## Attributes and properties
 
 | Attribute      | Property      | Default  | Description                                       |
@@ -137,19 +155,54 @@ const processed = list.refresh();
 
 Setting any property to `null` or `undefined` removes its attribute and restores the default.
 
+Getters return effective strings: a missing or empty `target` uses `main`, and
+a missing or empty `heading` uses `Links`. A missing `label-source` uses `Source`,
+but `label-source=""` deliberately removes the citation prefix and its separating
+space. The superscript number remains.
+
+Properties reflect their attributes; setting either form uses the same update
+path. Values assigned before definition are replayed through the setters when
+the component connects, including when it upgrades while detached and connects
+later. Changes made while disconnected take effect on connection.
+
+On a connected instance, changing `target` rebuilds immediately. Changing
+`heading` updates only the heading and does not emit an update event. Changing
+`label-source` updates citation text in place, preserving source content,
+markers, and focused destination links when the target has no pending changes.
+If source changes are pending or the target has been replaced, it rebuilds
+instead. Assigning the same attribute value does not update again.
+
+There are no additional component-defined state getters. Use update-event
+counts for successful processing, and the native links for navigation.
+
+### Localization
+
 Translate the citation label directly in markup:
 
 ```html
 <print-link-list label-source="Quelle"></print-link-list>
 ```
 
+Use `heading="Quellen"` to translate the list heading, or set `heading` and
+`labelSource` in JavaScript. These authored values are plain text, not HTML;
+changing `lang` does not translate them. An empty heading falls back to `Links`,
+so supply a translated heading rather than clearing it. Error messages are
+developer diagnostics; applications can use the stable error `type` to author
+their own recovery messages.
+
 ## Events
 
-Both events bubble and cross shadow boundaries.
+Both events dispatch synchronously from the component host with `bubbles: true`,
+`composed: true`, and `cancelable: false`. Calling `preventDefault()` does not
+cancel processing.
 
 ### `print-link-list:update`
 
-Fires after a successful rebuild:
+Fires after the markers and list are current: on connection, successful
+`refresh()` calls, target changes, citation-label changes, and observed source
+updates. Heading-only changes do not emit it. This is an operation-completion
+event, not a notification that counts changed; equivalent rebuilds still emit.
+Pre-definition property replay can cause additional initialization rebuilds.
 
 ```js
 list.addEventListener('print-link-list:update', (event) => {
@@ -158,9 +211,16 @@ list.addEventListener('print-link-list:update', (event) => {
 });
 ```
 
+`destinations` is the number of unique destinations; `references` is the
+number of numbered source occurrences. Both are number snapshots for that
+completed operation.
+
 ### `print-link-list:error`
 
-Fires when `target` is invalid or has no match:
+Fires after old output is cleared when `target` is invalid or has no match.
+The failed operation returns `false` from `refresh()` and does not emit
+`print-link-list:update`. Each failed attempt reports an error, including
+connection, relevant configuration changes, and explicit retries:
 
 ```js
 list.addEventListener('print-link-list:error', (event) => {
@@ -174,6 +234,8 @@ list.addEventListener('print-link-list:error', (event) => {
 ```
 
 `type` is either `invalid-target` or `target-not-found`.
+`selector` is the effective selector string, and `message` is a diagnostic
+string also sent to `console.warn`.
 
 ## Styling
 
@@ -277,6 +339,16 @@ pagination, printer settings, and assistive-technology behavior are not
 established by these tests.
 
 ## Development
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 ```bash
 npm install

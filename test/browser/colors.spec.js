@@ -1,13 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
-import { expectNativeFocus, readDemoStyles } from './demo-fixture.js';
-
-test.beforeEach(async ({ page }) => {
-	await page.route(
-		'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/**',
-		(route) => route.abort(),
-	);
-});
+import {
+	expectNativeFocus,
+	readDemoStyles,
+	serveDemo,
+} from './demo-fixture.js';
 
 const read = (path) =>
 	readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
@@ -93,6 +90,11 @@ async function contrast(locator, property = 'color') {
 }
 
 async function demo(page, name = 'index.html') {
+	await serveDemo(page);
+	await page.route(
+		'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/**',
+		(route) => route.abort(),
+	);
 	await page.route('https://esm.sh/**', (route) =>
 		route.fulfill({ contentType: 'text/javascript', body: source }),
 	);
@@ -101,11 +103,11 @@ async function demo(page, name = 'index.html') {
 			contentType: 'text/javascript',
 			body: definition.replace(
 				"'./print-link-list.js'",
-				`'http://127.0.0.1:${process.env.PORT || 4193}/print-link-list.js'`,
+				"'http://code-demo.test/print-link-list.js'",
 			),
 		}),
 	);
-	await page.goto(`/demo/${name}`);
+	await page.goto(`http://code-demo.test/demo/${name}`);
 	await page.waitForFunction(() => !!customElements.get('print-link-list'));
 }
 
@@ -203,10 +205,10 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 				'background-color',
 				'rgb(255, 255, 255)',
 			);
-			await expect(page.locator('pre').first()).toBeHidden();
+			await expect(page.locator('pre').first()).toBeVisible();
 			await expect(page.locator('header')).toBeHidden();
 			await expect(page.locator('footer')).toBeHidden();
-			await expect(page.locator('micro-lighter').first()).toBeHidden();
+			await expect(page.locator('micro-lighter').first()).toBeVisible();
 			await expect(page.locator('body')).toHaveCSS('padding-top', '0px');
 		});
 	}

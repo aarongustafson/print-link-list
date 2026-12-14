@@ -31,6 +31,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 
 		<main id="main" tabindex="-1">
@@ -44,7 +74,8 @@
 				hidden
 			></p>
 
-			<p class="introduction">
+			<p class="introduction note">
+				<strong>Loading and printing.</strong>
 				This page loads the definition helper from
 				<a href="https://unpkg.com/">unpkg</a>. The helper module
 				registers the element automatically; calling it again is safe.
@@ -52,40 +83,48 @@
 				unavailable, the original links remain usable without a
 				generated list.
 			</p>
-			<section class="demo-section">
+			<section class="demo-section" id="helper-registration">
 				<h2>Load the helper, then print</h2>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="javascript"
-						controls="copy"
-						data-label="JavaScript"
-					>
-						<pre
-							aria-label="Load the helper, then print code 1"
-							tabindex="0"
-						><code><mark>import { definePrintLinkList } from
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML and JavaScript"
+						>
+							<pre
+								aria-label="Load the helper, then print code 1"
+								tabindex="0"
+							><code>&lt;script type="module"&gt;
+  <mark>import { definePrintLinkList } from
   'https://unpkg.com/@aarongustafson/print-link-list@latest/define.js?module';</mark>
-<mark>definePrintLinkList();</mark>
+  <mark>definePrintLinkList();</mark>
+&lt;/script&gt;
 
 &lt;div id="reading"&gt;
   &lt;a href="https://www.w3.org/TR/css-page-3/"&gt;Paged media&lt;/a&gt;
   <mark>&lt;print-link-list target="#reading"&gt;</mark><mark>&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
-					</micro-lighter>
-					<div
-						class="demo"
-						id="reading"
-						data-demo-label="Live example"
-					>
-						<p>
-							Read the
-							<a href="https://www.w3.org/TR/css-page-3/"
-								>Paged Media specification</a
-							>.
-						</p>
-						<print-link-list target="#reading"></print-link-list>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div
+							class="demo"
+							id="reading"
+							data-demo-label="Live example"
+						>
+							<p>
+								Read the
+								<a href="https://www.w3.org/TR/css-page-3/"
+									>Paged Media specification</a
+								>.
+							</p>
+							<print-link-list
+								target="#reading"
+							></print-link-list>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>

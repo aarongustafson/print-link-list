@@ -32,6 +32,36 @@
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 
 		<main id="main" tabindex="-1">
@@ -45,10 +75,12 @@
 				hidden
 			></p>
 
-			<div class="introduction">
+			<div class="introduction note">
 				<p>
-					Each example is independently scoped. Open print preview to
-					see its numbered markers and destination list.
+					<strong>Printing the examples.</strong> Each example is
+					independently scoped. Open print preview to see its numbered
+					markers and destination list. The printed page includes both
+					code and live examples.
 				</p>
 				<p>
 					Use your browser’s Print command at any time. Without
@@ -61,15 +93,16 @@
 				</div>
 			</div>
 
-			<section>
+			<section class="demo-section" id="default-links">
 				<h2>Default, scoped to a block</h2>
-				<div class="demo-section">
-					<p>
-						The default heading and source label are retained. Only
-						<code>target</code> is needed to scope this instance to
-						its containing demo block.
-					</p>
-					<div class="code-demo-pair">
+				<p>
+					The default heading and source label are retained. Only
+					<code>target</code> is needed to scope this instance to its
+					containing demo block.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -94,6 +127,7 @@
   <mark>&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
 							id="default-example"
@@ -121,18 +155,19 @@
 								target="#default-example"
 							></print-link-list>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section>
+			<section class="demo-section" id="localized-labels">
 				<h2>Localized labels</h2>
-				<div class="demo-section">
-					<p>
-						Translate both the list heading and the label before
-						citation superscripts.
-					</p>
-					<div class="code-demo-pair">
+				<p>
+					Translate both the list heading and the label before
+					citation superscripts.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -140,9 +175,11 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Example code 2"
+								lang="es"
+								data-language="html"
+								aria-label="Código de etiquetas traducidas"
 								tabindex="0"
-							><code>&lt;div id="localized-example" lang="es"&gt;
+							><code>&lt;div id="localized-example"&gt;
   &lt;q cite="https://www.w3.org/WAI/fundamentals/accessibility-intro/"&gt;
     La Web está diseñada fundamentalmente para todas las personas.
   &lt;/q&gt;
@@ -154,6 +191,7 @@
   &gt;</mark><mark>&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
 							id="localized-example"
@@ -181,19 +219,20 @@
 								label-source="Fuente"
 							></print-link-list>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section>
+			<section class="demo-section" id="filtered-destinations">
 				<h2>Filtering and useful destinations</h2>
-				<div class="demo-section">
-					<p>
-						Repeated destinations share a number. Fragment links and
-						opted-out subtrees are ignored, while useful email,
-						telephone, and download destinations are included.
-					</p>
-					<div class="code-demo-pair">
+				<p>
+					Repeated destinations share a number. Fragment links and
+					opted-out subtrees are ignored, while useful email,
+					telephone, and download destinations are included.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -204,15 +243,17 @@
 								aria-label="Example code 3"
 								tabindex="0"
 							><code>&lt;div id="filtered-example"&gt;
-  &lt;a href="mailto:hello@example.com?subject=Demo"&gt;
+  &lt;a href="mailto:hello@example.com?subject=Print%20demo"&gt;
     Email the team
   &lt;/a&gt;
-  &lt;a href="tel:+15551234567"&gt;Call support&lt;/a&gt;
-  &lt;a href="../README.md" download&gt;Download the README&lt;/a&gt;
-  &lt;a href="#local"&gt;Jump locally&lt;/a&gt;
+  &lt;a href="tel:+15551234567"&gt;call support&lt;/a&gt;
+  &lt;a href="../README.md" download&gt;download the README&lt;/a&gt;
+  &lt;a href="#filtered-example"&gt;this local fragment&lt;/a&gt;
 
   &lt;nav <mark>data-print-link-list-ignore</mark>&gt;
-    &lt;a href="https://example.com/account"&gt;Account&lt;/a&gt;
+    &lt;a href="https://example.com/account"&gt;
+      Account navigation is opted out
+    &lt;/a&gt;
   &lt;/nav&gt;
 
   <mark>&lt;print-link-list
@@ -221,6 +262,7 @@
   &gt;</mark><mark>&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
 							id="filtered-example"
@@ -257,18 +299,19 @@
 								heading="Contact and downloads"
 							></print-link-list>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 
-			<section>
+			<section class="demo-section" id="dynamic-links">
 				<h2>Dynamic content and print styling</h2>
-				<div class="demo-section">
-					<p>
-						The target is observed for changes. This instance also
-						customizes marker sizing and shadow parts for print.
-					</p>
-					<div class="code-demo-pair">
+				<p>
+					The target is observed for changes. This instance also
+					customizes marker sizing and shadow parts for print.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
 							language="html"
@@ -291,7 +334,10 @@
 &lt;/style&gt;
 
 &lt;div id="dynamic-example"&gt;
-  &lt;div class="dynamic-content"&gt;…&lt;/div&gt;
+  &lt;!-- Links added here are included automatically. --&gt;
+  &lt;a href="https://developer.mozilla.org/docs/Web/API/MutationObserver"&gt;
+    MutationObserver documentation
+  &lt;/a&gt;
   <mark>&lt;print-link-list
     class="styled-list"
     target="#dynamic-example"
@@ -299,6 +345,7 @@
   &gt;</mark><mark>&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
 							id="dynamic-example"
@@ -331,7 +378,7 @@
 								heading="Further reading"
 							></print-link-list>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>
