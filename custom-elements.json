@@ -20,7 +20,7 @@
 							"default": "\"main\"",
 							"attribute": "target",
 							"reflects": true,
-							"description": "Selector for the first content element to inspect."
+							"description": "Effective selector for the first content element to inspect; missing or empty uses main. String assignments reflect to target; null or undefined removes it. Connected changes rebuild immediately; invalid or unmatched selectors clear output and emit error."
 						},
 						{
 							"kind": "field",
@@ -31,7 +31,7 @@
 							"default": "\"Links\"",
 							"attribute": "heading",
 							"reflects": true,
-							"description": "Heading rendered above the printed destination list."
+							"description": "Effective plain-text heading; missing or empty uses Links. String assignments reflect to heading; null or undefined removes it. Connected changes update only the heading without emitting update."
 						},
 						{
 							"kind": "field",
@@ -42,7 +42,7 @@
 							"default": "\"Source\"",
 							"attribute": "label-source",
 							"reflects": true,
-							"description": "Label rendered before citation markers."
+							"description": "Effective plain-text citation prefix; missing uses Source, while an empty string suppresses the prefix and separating space. String assignments reflect to label-source; null or undefined removes it. Connected changes relabel in place and emit update, or rebuild if source changes are pending or the target changed."
 						},
 						{
 							"kind": "method",
@@ -52,7 +52,7 @@
 									"text": "boolean"
 								}
 							},
-							"description": "Immediately rebuilds the markers and destination list."
+							"description": "Synchronously rebuilds markers and destinations against ownerDocument, even when detached. Returns true and emits update after every success, including equivalent rebuilds; returns false and emits error after clearing output for a target failure. Prefer connected hosts for browser-managed cleanup."
 						}
 					],
 					"events": [
@@ -61,14 +61,14 @@
 							"type": {
 								"text": "CustomEvent<{ destinations: number, references: number }>"
 							},
-							"description": "Fired after a successful rebuild."
+							"description": "Synchronous operation-completion event from the host after output is current: connection, refresh(), target or citation-label changes, and observed source updates; not heading-only changes. Equivalent rebuilds still emit. Bubbles and is composed; not cancelable. detail.destinations is the unique-destination count and detail.references is the numbered source-occurrence count, both number snapshots."
 						},
 						{
 							"name": "print-link-list:error",
 							"type": {
 								"text": "CustomEvent<{ message: string, selector: string, type: \"invalid-target\" | \"target-not-found\" }>"
 							},
-							"description": "Fired when the target selector is invalid or unmatched."
+							"description": "Synchronous failure event from the host after clearing old output when the target is invalid or unmatched. Each failed attempt emits, logs console.warn, and emits no update. Bubbles and is composed; not cancelable. detail.message is a diagnostic string, detail.selector is the effective selector, and detail.type is invalid-target or target-not-found."
 						}
 					],
 					"attributes": [
@@ -79,7 +79,7 @@
 							},
 							"default": "\"main\"",
 							"fieldName": "target",
-							"description": "Selector for the first content element to inspect."
+							"description": "Selector for the first content element to inspect; missing or empty uses main. Connected changes rebuild immediately. Invalid or unmatched values clear output and emit error."
 						},
 						{
 							"name": "heading",
@@ -88,7 +88,7 @@
 							},
 							"default": "\"Links\"",
 							"fieldName": "heading",
-							"description": "Heading rendered above the printed destination list."
+							"description": "Plain-text heading; missing or empty uses Links. Connected changes update only the heading without emitting update."
 						},
 						{
 							"name": "label-source",
@@ -97,7 +97,7 @@
 							},
 							"default": "\"Source\"",
 							"fieldName": "labelSource",
-							"description": "Label rendered before citation markers."
+							"description": "Plain-text citation prefix; missing uses Source. Empty suppresses the prefix and separating space. Connected changes relabel in place and emit update, or rebuild if source changes are pending or the target changed."
 						}
 					],
 					"cssParts": [
@@ -156,7 +156,48 @@
 		{
 			"kind": "javascript-module",
 			"path": "define.js",
+			"declarations": [
+				{
+					"kind": "function",
+					"name": "definePrintLinkList",
+					"description": "Registers print-link-list when a custom-element registry is available; called automatically on import. Returns true if registered or already defined, or false if no registry is available.",
+					"parameters": [],
+					"return": {
+						"type": { "text": "boolean" }
+					}
+				}
+			],
 			"exports": [
+				{
+					"kind": "js",
+					"name": "definePrintLinkList",
+					"declaration": {
+						"name": "definePrintLinkList",
+						"module": "define.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "print-link-list",
+					"declaration": {
+						"name": "PrintLinkListElement",
+						"module": "print-link-list.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "index.js",
+			"exports": [
+				{
+					"kind": "js",
+					"name": "PrintLinkListElement",
+					"declaration": {
+						"name": "PrintLinkListElement",
+						"module": "print-link-list.js"
+					}
+				},
 				{
 					"kind": "js",
 					"name": "definePrintLinkList",

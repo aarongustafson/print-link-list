@@ -5,6 +5,49 @@ import { describe, expect, it } from 'vitest';
 const read = (path) => readFile(resolve(process.cwd(), path), 'utf8');
 
 describe('demo and publishing contracts', () => {
+	it('describes the actual public module exports and registration in the manifest', async () => {
+		const manifest = JSON.parse(await read('custom-elements.json'));
+		for (const name of ['index', 'print-link-list', 'define']) {
+			const path = `${name}.js`;
+			const module = manifest.modules.find(
+				(entry) => entry.path === path,
+			);
+			expect(module, path).toBeDefined();
+			const exports = await import(`../${name}.js`);
+			expect(
+				module.exports
+					.filter((entry) => entry.kind === 'js')
+					.map((entry) => entry.name)
+					.sort(),
+			).toEqual(Object.keys(exports).sort());
+			for (const entry of module.exports) {
+				const source = manifest.modules.find(
+					(candidate) => candidate.path === entry.declaration.module,
+				);
+				expect(
+					source.declarations?.some(
+						(declaration) =>
+							declaration.name === entry.declaration.name,
+					),
+					`${path}: ${entry.name} resolves to a declaration`,
+				).toBe(true);
+			}
+		}
+		expect(
+			manifest.modules
+				.find((module) => module.path === 'define.js')
+				.exports.find(
+					(entry) => entry.kind === 'custom-element-definition',
+				),
+		).toMatchObject({
+			name: 'print-link-list',
+			declaration: {
+				name: 'PrintLinkListElement',
+				module: 'print-link-list.js',
+			},
+		});
+	});
+
 	it('trims block-edge margins inside demo sections', async () => {
 		const styles = await read('demo/demo-shell.css');
 		expect(styles).toMatch(

@@ -140,6 +140,80 @@ describe('PrintLinkListElement', () => {
 		);
 	});
 
+	it('relabels citations in place without replacing destinations or authored content', async () => {
+		const main = createMain(`
+			<a href="https://example.com/guide"><strong>Guide</strong></a>
+			<blockquote cite="https://example.com/source">Quotation</blockquote>
+		`);
+		const element = createElement();
+		const originalContent = main.querySelector('strong');
+		const markers = [...main.querySelectorAll(MARKER_SELECTOR)];
+		const destination = element.shadowRoot.querySelector('a');
+		const listener = vi.fn();
+		element.addEventListener('print-link-list:update', listener);
+
+		for (const label of ['Quelle', '', '<img src=x onerror=alert(1)>']) {
+			element.labelSource = label;
+			for (const [index, marker] of main
+				.querySelectorAll(MARKER_SELECTOR)
+				.entries()) {
+				expect(marker).toBe(markers[index]);
+			}
+			expect(markers[1].textContent).toBe(label ? `${label} 2` : '2');
+			expect(element.shadowRoot.querySelector('a')).toBe(destination);
+			expect(main.querySelector('strong')).toBe(originalContent);
+			expect(main.querySelector('img')).toBeNull();
+		}
+		await settle();
+		expect(listener).toHaveBeenCalledTimes(3);
+		for (const [event] of listener.mock.calls) {
+			expect(event.detail).toEqual({ destinations: 2, references: 2 });
+			expect(event.bubbles).toBe(true);
+			expect(event.composed).toBe(true);
+			expect(event.cancelable).toBe(false);
+		}
+		element.labelSource = element.labelSource;
+		expect(listener).toHaveBeenCalledTimes(3);
+	});
+
+	it('processes pending target changes before reporting a label update', async () => {
+		const main = createMain('<a href="/guide">Guide</a>');
+		const element = createElement();
+		const listener = vi.fn();
+		element.addEventListener('print-link-list:update', listener);
+
+		main.insertAdjacentHTML('beforeend', '<q cite="/source">Quote</q>');
+		element.labelSource = 'Fuente';
+
+		expect(main.querySelectorAll(MARKER_SELECTOR)).toHaveLength(2);
+		expect(main.lastElementChild.textContent).toBe('Fuente 2');
+		expect(listener).toHaveBeenCalledOnce();
+		expect(listener.mock.calls[0][0].detail).toEqual({
+			destinations: 2,
+			references: 2,
+		});
+		await settle();
+		expect(listener).toHaveBeenCalledOnce();
+	});
+
+	it('resolves a replaced target when its citation label changes', () => {
+		const main = createMain('<q cite="/old">Old quotation</q>');
+		const element = createElement();
+		const replacement = document.createElement('main');
+		replacement.innerHTML = '<q cite="/new">New quotation</q>';
+		main.replaceWith(replacement);
+
+		element.labelSource = 'Fuente';
+
+		expect(main.querySelector(MARKER_SELECTOR)).toBeNull();
+		expect(replacement.querySelector(MARKER_SELECTOR).textContent).toBe(
+			'Fuente 1',
+		);
+		expect(element.shadowRoot.querySelector('a').href).toBe(
+			new URL('/new', document.baseURI).href,
+		);
+	});
+
 	it('ignores fragments, script URLs, unsupported schemes, and opt-outs', () => {
 		const main = createMain(`
 			<a href="#section">Section</a>
@@ -231,6 +305,56 @@ describe('PrintLinkListElement', () => {
 			destinations: 2,
 			references: 3,
 		});
+	});
+
+	it('keeps effective defaults, heading-only silence, and explicit refresh notifications', () => {
+		createMain('<q cite="/source">Quotation</q>');
+		const element = createElement();
+		const listener = vi.fn((event) => {
+			expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(1);
+			expect(event.target).toBe(element);
+			expect(event.bubbles).toBe(true);
+			expect(event.composed).toBe(true);
+			expect(event.cancelable).toBe(false);
+		});
+		element.addEventListener('print-link-list:update', listener);
+		element.target = '';
+		expect(element.target).toBe('main');
+		listener.mockClear();
+		element.heading = '';
+		expect(element.heading).toBe('Links');
+		expect(listener).not.toHaveBeenCalled();
+		element.heading = 'Quellen';
+		expect(element.shadowRoot.querySelector('h2').textContent).toBe(
+			'Quellen',
+		);
+		expect(listener).not.toHaveBeenCalled();
+		expect(element.refresh()).toBe(true);
+		expect(element.refresh()).toBe(true);
+		expect(listener).toHaveBeenCalledTimes(2);
+		element.labelSource = undefined;
+		expect(element.hasAttribute('label-source')).toBe(false);
+	});
+
+	it('clears stale output before errors and recovers through the existing target setter', () => {
+		vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const main = createMain('<a href="/guide">Guide</a>');
+		const element = createElement();
+		const errors = vi.fn((event) => {
+			expect(main.querySelector(MARKER_SELECTOR)).toBeNull();
+			expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(0);
+			expect(element.hasAttribute('empty')).toBe(true);
+			expect(event.bubbles).toBe(true);
+			expect(event.composed).toBe(true);
+			expect(event.cancelable).toBe(false);
+		});
+		element.addEventListener('print-link-list:error', errors);
+		element.target = '.missing';
+		expect(element.refresh()).toBe(false);
+		expect(errors).toHaveBeenCalledTimes(2);
+		element.target = undefined;
+		expect(element.target).toBe('main');
+		expect(main.querySelectorAll(MARKER_SELECTOR)).toHaveLength(1);
 	});
 
 	it.each([
