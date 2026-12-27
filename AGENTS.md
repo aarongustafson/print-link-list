@@ -1,5 +1,9 @@
 # Agent instructions
 
+Edit [examples/](examples/README.md), then run `npm run examples:build`.
+Commit authored sources and generated demos/catalog together. Lint checks for
+stale output; do not edit generated demo HTML or styles directly.
+
 Read [the demo editing guide](demo/README.md) before changing demos or their tests.
 
 - Shared demo assets and tests come from

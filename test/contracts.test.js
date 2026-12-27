@@ -58,7 +58,7 @@ describe('demo and publishing contracts', () => {
 	it('retains the version update, staging, and push automation', async () => {
 		const manifest = JSON.parse(await read('package.json'));
 		expect(manifest.scripts.version).toBe(
-			'node scripts/update-demo-versions.js && git add demo/esm.html',
+			'node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/class-registration/registration.html',
 		);
 		expect(manifest.scripts.postversion).toBe('git push --follow-tags');
 		const esm = await read('demo/esm.html');

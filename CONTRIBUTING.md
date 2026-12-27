@@ -55,6 +55,11 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 Before changing demos or their tests, read the [demo editing guide](demo/README.md).
 Keep shared fixes in the starter and component-specific examples in this repository.
 
+Author examples in [examples/](examples/README.md), then run
+`npm run examples:build` and commit the sources and generated output together.
+Lint runs `examples:check` to catch stale pages and catalogs. `pages:build`
+stages only the declared public files under ignored `_site/`.
+
 1. Clone the repository
 2. Install dependencies: `npm install`
 3. Make your changes

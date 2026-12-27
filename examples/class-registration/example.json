@@ -1,0 +1,25 @@
+{
+	"id": "class-registration",
+	"title": "Register the class, then print",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Register the class, then print code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "registration.html",
+			"language": "html"
+		},
+		{
+			"file": "example.html",
+			"language": "html"
+		}
+	],
+	"storybook": false
+}

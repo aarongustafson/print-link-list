@@ -1,0 +1,25 @@
+{
+	"id": "helper-registration",
+	"title": "Load the helper, then print",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Load the helper, then print code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "registration.html",
+			"language": "html"
+		},
+		{
+			"file": "example.html",
+			"language": "html"
+		}
+	],
+	"storybook": false
+}

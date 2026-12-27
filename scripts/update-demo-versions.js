@@ -13,16 +13,24 @@ const packageJson = JSON.parse(
 const version = packageJson.version;
 const packageName = packageJson.name;
 
-// Update esm.html
-const esmPath = join(rootDir, 'demo', 'esm.html');
+// Update the authored registration before rebuilding generated output.
+const esmPath = join(
+	rootDir,
+	'examples',
+	'class-registration',
+	'registration.html',
+);
 let esmContent = readFileSync(esmPath, 'utf-8');
 
 // Replace version in the esm.sh URL
 esmContent = esmContent.replace(
-	new RegExp(`${packageName}@[\\d.]+\\/`, 'g'),
-	`${packageName}@${version}/`,
+	new RegExp(
+		`(${packageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}@)\\d+\\.\\d+\\.\\d+(?:-[\\da-zA-Z.-]+)?(?:\\+[\\da-zA-Z.-]+)?/`,
+		'g',
+	),
+	`$1${version}/`,
 );
 
 writeFileSync(esmPath, esmContent, 'utf-8');
 
-console.log(`✓ Updated demo/esm.html to version ${version}`);
+console.log(`✓ Updated authored esm.sh registration to version ${version}`);

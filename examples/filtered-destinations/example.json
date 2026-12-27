@@ -1,0 +1,20 @@
+{
+	"id": "filtered-destinations",
+	"title": "Filtering and useful destinations",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html"
+		}
+	]
+}
