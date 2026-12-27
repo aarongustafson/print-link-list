@@ -1,0 +1,15 @@
+<script type="module">
+	const status = document.getElementById('component-status');
+	try {
+		await import('../define.js');
+		status.hidden = true;
+		const actions = document.querySelector('.introduction .actions');
+		actions.hidden = false;
+		actions
+			.querySelector('[data-print]')
+			.addEventListener('click', () => window.print());
+	} catch (error) {
+		console.error('Print link lists could not load.', error);
+		status.textContent = status.dataset.failureMessage;
+	}
+</script>

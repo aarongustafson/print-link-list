@@ -1,0 +1,19 @@
+#dynamic-example {
+	--print-link-list-marker-font-size: 0.85em;
+}
+
+.styled-list {
+	--print-link-list-margin: 1rem;
+}
+
+.styled-list::part(heading) {
+	font-family: ui-serif, Georgia, serif;
+}
+
+.styled-list::part(list) {
+	font-size: 9pt;
+}
+
+.styled-list::part(item) {
+	margin-block: 0.25em;
+}

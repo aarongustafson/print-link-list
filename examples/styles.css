@@ -1,0 +1,62 @@
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-block: 1rem;
+}
+
+.actions[hidden] {
+	display: none;
+}
+
+.actions button {
+	background: ButtonFace;
+	border: 1px solid ButtonText;
+	border-radius: 4px;
+	color: ButtonText;
+	cursor: pointer;
+	font: inherit;
+	padding: 0.5rem 0.75rem;
+}
+
+.actions button:hover {
+	text-decoration: underline;
+}
+
+@media print {
+	:root,
+	[data-syntax-theme] {
+		color-scheme: light;
+	}
+
+	body[data-demo-page='full'],
+	.demo {
+		background: white;
+		color: black;
+	}
+
+	body[data-demo-page='full'] {
+		color-scheme: light;
+		max-width: none;
+		padding: 0;
+	}
+
+	header,
+	.introduction,
+	.actions,
+	.demo-section > p,
+	footer,
+	.screen-only {
+		display: none;
+	}
+
+	.demo-section,
+	.demo {
+		border: 0;
+		padding: 0;
+	}
+
+	a:any-link {
+		color: inherit;
+	}
+}

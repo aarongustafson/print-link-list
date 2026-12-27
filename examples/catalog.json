@@ -1,0 +1,185 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/print-link-list",
+	"component": {
+		"package": "@aarongustafson/print-link-list",
+		"tagName": "print-link-list",
+		"registrationExport": "./define.js",
+		"version": "1.1.0"
+	},
+	"styles": ".actions {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tgap: 0.75rem;\n\tmargin-block: 1rem;\n}\n\n.actions[hidden] {\n\tdisplay: none;\n}\n\n.actions button {\n\tbackground: ButtonFace;\n\tborder: 1px solid ButtonText;\n\tborder-radius: 4px;\n\tcolor: ButtonText;\n\tcursor: pointer;\n\tfont: inherit;\n\tpadding: 0.5rem 0.75rem;\n}\n\n.actions button:hover {\n\ttext-decoration: underline;\n}\n\n@media print {\n\t:root,\n\t[data-syntax-theme] {\n\t\tcolor-scheme: light;\n\t}\n\n\tbody[data-demo-page='full'],\n\t.demo {\n\t\tbackground: white;\n\t\tcolor: black;\n\t}\n\n\tbody[data-demo-page='full'] {\n\t\tcolor-scheme: light;\n\t\tmax-width: none;\n\t\tpadding: 0;\n\t}\n\n\theader,\n\t.introduction,\n\t.actions,\n\t.demo-section > p,\n\tfooter,\n\t.screen-only {\n\t\tdisplay: none;\n\t}\n\n\t.demo-section,\n\t.demo {\n\t\tborder: 0;\n\t\tpadding: 0;\n\t}\n\n\ta:any-link {\n\t\tcolor: inherit;\n\t}\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"print-link-list.js",
+		"custom-elements.json",
+		"README.md"
+	],
+	"examples": [
+		{
+			"id": "default-links",
+			"title": "Default, scoped to a block",
+			"description": "<p>\n\tThe default heading and source label are retained. Only\n\t<code>target</code> is needed to scope this instance to its containing demo\n\tblock.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 1", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"default-example\">\n  <p>\n    Read the\n    <a href=\"https://alistapart.com/article/improvingprint/\"\n      >original article</a\n    >\n    and explore the\n    <a href=\"https://www.w3.org/TR/css-page-3/\"\n      >CSS Paged Media specification</a\n    >.\n  </p>\n  <blockquote cite=\"https://www.w3.org/TR/css-page-3/\">\n    Paged media has different presentation needs than a continuous screen\n    canvas.\n  </blockquote>\n\n  <print-link-list target=\"#default-example\"></print-link-list>\n</div>",
+					"marked": "&lt;div id=&quot;default-example&quot;&gt;\n  &lt;p&gt;\n    Read the\n    &lt;a href=&quot;https://alistapart.com/article/improvingprint/&quot;\n      &gt;original article&lt;/a\n    &gt;\n    and explore the\n    &lt;a href=&quot;https://www.w3.org/TR/css-page-3/&quot;\n      &gt;CSS Paged Media specification&lt;/a\n    &gt;.\n  &lt;/p&gt;\n  &lt;blockquote cite=&quot;https://www.w3.org/TR/css-page-3/&quot;&gt;\n    Paged media has different presentation needs than a continuous screen\n    canvas.\n  &lt;/blockquote&gt;\n\n  <mark>&lt;print-link-list target=&quot;#default-example&quot;&gt;&lt;/print-link-list&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"html": "<div id=\"default-example\">\n\t<p>\n\t\tRead the\n\t\t<a href=\"https://alistapart.com/article/improvingprint/\"\n\t\t\t>original article</a\n\t\t>\n\t\tand explore the\n\t\t<a href=\"https://www.w3.org/TR/css-page-3/\"\n\t\t\t>CSS Paged Media specification</a\n\t\t>.\n\t</p>\n\t<blockquote cite=\"https://www.w3.org/TR/css-page-3/\">\n\t\tPaged media has different presentation needs than a continuous screen\n\t\tcanvas.\n\t</blockquote>\n\n\t<print-link-list target=\"#default-example\"></print-link-list>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "localized-labels",
+			"title": "Localized labels",
+			"description": "<p>\n\tTranslate both the list heading and the label before citation superscripts.\n</p>\n",
+			"lang": "es",
+			"dir": "ltr",
+			"labels": {
+				"code": "Código de etiquetas traducidas",
+				"live": "Ejemplo interactivo"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"localized-example\">\n  <p>\n    <q cite=\"https://www.w3.org/WAI/fundamentals/accessibility-intro/\"\n      >La Web está diseñada fundamentalmente para todas las personas</q\n    >.\n  </p>\n  <p>\n    Consulta la\n    <a href=\"https://www.w3.org/WAI/fundamentals/accessibility-intro/\"\n      >introducción a la accesibilidad web</a\n    >.\n  </p>\n\n  <print-link-list\n    target=\"#localized-example\"\n    heading=\"Referencias\"\n    label-source=\"Fuente\"\n  ></print-link-list>\n</div>",
+					"marked": "&lt;div id=&quot;localized-example&quot;&gt;\n  &lt;p&gt;\n    &lt;q cite=&quot;https://www.w3.org/WAI/fundamentals/accessibility-intro/&quot;\n      &gt;La Web está diseñada fundamentalmente para todas las personas&lt;/q\n    &gt;.\n  &lt;/p&gt;\n  &lt;p&gt;\n    Consulta la\n    &lt;a href=&quot;https://www.w3.org/WAI/fundamentals/accessibility-intro/&quot;\n      &gt;introducción a la accesibilidad web&lt;/a\n    &gt;.\n  &lt;/p&gt;\n\n  <mark>&lt;print-link-list\n    target=&quot;#localized-example&quot;\n    heading=&quot;Referencias&quot;\n    label-source=&quot;Fuente&quot;\n  &gt;&lt;/print-link-list&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"html": "<div id=\"localized-example\">\n\t<p>\n\t\t<q cite=\"https://www.w3.org/WAI/fundamentals/accessibility-intro/\"\n\t\t\t>La Web está diseñada fundamentalmente para todas las personas</q\n\t\t>.\n\t</p>\n\t<p>\n\t\tConsulta la\n\t\t<a href=\"https://www.w3.org/WAI/fundamentals/accessibility-intro/\"\n\t\t\t>introducción a la accesibilidad web</a\n\t\t>.\n\t</p>\n\n\t<print-link-list\n\t\ttarget=\"#localized-example\"\n\t\theading=\"Referencias\"\n\t\tlabel-source=\"Fuente\"\n\t></print-link-list>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "filtered-destinations",
+			"title": "Filtering and useful destinations",
+			"description": "<p>\n\tRepeated destinations share a number. Fragment links and opted-out subtrees\n\tare ignored, while useful email, telephone, and download destinations are\n\tincluded.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 3", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"filtered-example\">\n  <p>\n    <a href=\"mailto:hello@example.com?subject=Print%20demo\"\n      >Email the team</a\n    >, <a href=\"tel:+15551234567\">call support</a>, or\n    <a href=\"../README.md\" download=\"\">download the README</a>.\n  </p>\n  <p>\n    <a href=\"mailto:visible@example.com\">visible@example.com</a>\n    already communicates its destination, and\n    <a href=\"#filtered-example\">this local fragment</a>\n    does not help in print.\n  </p>\n  <nav data-print-link-list-ignore=\"\">\n    <a href=\"https://example.com/account\">Account navigation is opted out</a\n    >.\n  </nav>\n\n  <print-link-list\n    target=\"#filtered-example\"\n    heading=\"Contact and downloads\"\n  ></print-link-list>\n</div>",
+					"marked": "&lt;div id=&quot;filtered-example&quot;&gt;\n  &lt;p&gt;\n    &lt;a href=&quot;mailto:hello@example.com?subject=Print%20demo&quot;\n      &gt;Email the team&lt;/a\n    &gt;, &lt;a href=&quot;tel:+15551234567&quot;&gt;call support&lt;/a&gt;, or\n    &lt;a href=&quot;../README.md&quot; download=&quot;&quot;&gt;download the README&lt;/a&gt;.\n  &lt;/p&gt;\n  &lt;p&gt;\n    &lt;a href=&quot;mailto:visible@example.com&quot;&gt;visible@example.com&lt;/a&gt;\n    already communicates its destination, and\n    &lt;a href=&quot;#filtered-example&quot;&gt;this local fragment&lt;/a&gt;\n    does not help in print.\n  &lt;/p&gt;\n  &lt;nav data-print-link-list-ignore=&quot;&quot;&gt;\n    &lt;a href=&quot;https://example.com/account&quot;&gt;Account navigation is opted out&lt;/a\n    &gt;.\n  &lt;/nav&gt;\n\n  <mark>&lt;print-link-list\n    target=&quot;#filtered-example&quot;\n    heading=&quot;Contact and downloads&quot;\n  &gt;&lt;/print-link-list&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"html": "<div id=\"filtered-example\">\n\t<p>\n\t\t<a href=\"mailto:hello@example.com?subject=Print%20demo\"\n\t\t\t>Email the team</a\n\t\t>, <a href=\"tel:+15551234567\">call support</a>, or\n\t\t<a href=\"../README.md\" download=\"\">download the README</a>.\n\t</p>\n\t<p>\n\t\t<a href=\"mailto:visible@example.com\">visible@example.com</a>\n\t\talready communicates its destination, and\n\t\t<a href=\"#filtered-example\">this local fragment</a>\n\t\tdoes not help in print.\n\t</p>\n\t<nav data-print-link-list-ignore=\"\">\n\t\t<a href=\"https://example.com/account\">Account navigation is opted out</a\n\t\t>.\n\t</nav>\n\n\t<print-link-list\n\t\ttarget=\"#filtered-example\"\n\t\theading=\"Contact and downloads\"\n\t></print-link-list>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "dynamic-links",
+			"title": "Dynamic content and print styling",
+			"description": "<p>\n\tThe target is observed for changes. This instance also customizes marker\n\tsizing and shadow parts for print.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Example code 4", "live": "Live example" },
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" },
+				"styles": ["styles.css"]
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"dynamic-example\">\n  <div class=\"dynamic-content\">\n    <p>\n      Start with the\n      <a\n        href=\"https://developer.mozilla.org/docs/Web/API/MutationObserver\"\n        >MutationObserver documentation</a\n      >.\n    </p>\n  </div>\n  <div class=\"actions\" hidden=\"\">\n    <button type=\"button\" id=\"add-link\">Add another link</button>\n    <button type=\"button\" data-print=\"\">Open print dialog</button>\n  </div>\n  <output class=\"screen-only\" aria-live=\"polite\">\n    Links added: <span id=\"added-count\">0</span>\n  </output>\n\n  <print-link-list\n    class=\"styled-list\"\n    target=\"#dynamic-example\"\n    heading=\"Further reading\"\n  ></print-link-list>\n  <template id=\"additional-link\">\n    <p>\n      Read the\n      <a\n        href=\"https://developer.mozilla.org/docs/Web/API/CustomEvent#example\"\n        >CustomEvent example</a\n      >.\n    </p>\n  </template>\n</div>",
+					"marked": "&lt;div id=&quot;dynamic-example&quot;&gt;\n  &lt;div class=&quot;dynamic-content&quot;&gt;\n    &lt;p&gt;\n      Start with the\n      &lt;a\n        href=&quot;https://developer.mozilla.org/docs/Web/API/MutationObserver&quot;\n        &gt;MutationObserver documentation&lt;/a\n      &gt;.\n    &lt;/p&gt;\n  &lt;/div&gt;\n  &lt;div class=&quot;actions&quot; hidden=&quot;&quot;&gt;\n    &lt;button type=&quot;button&quot; id=&quot;add-link&quot;&gt;Add another link&lt;/button&gt;\n    &lt;button type=&quot;button&quot; data-print=&quot;&quot;&gt;Open print dialog&lt;/button&gt;\n  &lt;/div&gt;\n  &lt;output class=&quot;screen-only&quot; aria-live=&quot;polite&quot;&gt;\n    Links added: &lt;span id=&quot;added-count&quot;&gt;0&lt;/span&gt;\n  &lt;/output&gt;\n\n  <mark>&lt;print-link-list\n    class=&quot;styled-list&quot;\n    target=&quot;#dynamic-example&quot;\n    heading=&quot;Further reading&quot;\n  &gt;&lt;/print-link-list&gt;</mark>\n  &lt;template id=&quot;additional-link&quot;&gt;\n    &lt;p&gt;\n      Read the\n      &lt;a\n        href=&quot;https://developer.mozilla.org/docs/Web/API/CustomEvent#example&quot;\n        &gt;CustomEvent example&lt;/a\n      &gt;.\n    &lt;/p&gt;\n  &lt;/template&gt;\n&lt;/div&gt;"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "#dynamic-example {\n  --print-link-list-marker-font-size: 0.85em;\n}\n\n.styled-list {\n  --print-link-list-margin: 1rem;\n}\n\n.styled-list::part(heading) {\n  font-family: ui-serif, Georgia, serif;\n}\n\n.styled-list::part(list) {\n  font-size: 9pt;\n}\n\n.styled-list::part(item) {\n  margin-block: 0.25em;\n}",
+					"marked": "<mark>#dynamic-example {\n  --print-link-list-marker-font-size: 0.85em;\n}\n\n.styled-list {\n  --print-link-list-margin: 1rem;\n}\n\n.styled-list::part(heading) {\n  font-family: ui-serif, Georgia, serif;\n}\n\n.styled-list::part(list) {\n  font-size: 9pt;\n}\n\n.styled-list::part(item) {\n  margin-block: 0.25em;\n}</mark>"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const content = root.querySelector('.dynamic-content');\n  const template = root.querySelector('#additional-link');\n  const output = root.querySelector('#added-count');\n  const add = root.querySelector('#add-link');\n  const printButtons = [...root.querySelectorAll('[data-print]')];\n  const actions = [...root.querySelectorAll('.actions')];\n  const view = root.ownerDocument.defaultView;\n  let count = Number(output.textContent);\n  let active = true;\n  const addLink = () => {\n    content.append(template.content.cloneNode(true));\n    output.textContent = String(++count);\n  };\n  const print = () => view.print();\n  add.addEventListener('click', addLink);\n  for (const button of printButtons) button.addEventListener('click', print);\n  view.customElements.whenDefined('print-link-list').then(() => {\n    if (active) for (const group of actions) group.hidden = false;\n  });\n  return () => {\n    active = false;\n    add.removeEventListener('click', addLink);\n    for (const button of printButtons)\n      button.removeEventListener('click', print);\n  };\n}",
+					"marked": "<mark>export function mount(root) {\n  const content = root.querySelector('.dynamic-content');\n  const template = root.querySelector('#additional-link');\n  const output = root.querySelector('#added-count');\n  const add = root.querySelector('#add-link');\n  const printButtons = [...root.querySelectorAll('[data-print]')];\n  const actions = [...root.querySelectorAll('.actions')];\n  const view = root.ownerDocument.defaultView;\n  let count = Number(output.textContent);\n  let active = true;\n  const addLink = () =&gt; {\n    content.append(template.content.cloneNode(true));\n    output.textContent = String(++count);\n  };\n  const print = () =&gt; view.print();\n  add.addEventListener('click', addLink);\n  for (const button of printButtons) button.addEventListener('click', print);\n  view.customElements.whenDefined('print-link-list').then(() =&gt; {\n    if (active) for (const group of actions) group.hidden = false;\n  });\n  return () =&gt; {\n    active = false;\n    add.removeEventListener('click', addLink);\n    for (const button of printButtons)\n      button.removeEventListener('click', print);\n  };\n}</mark>"
+				}
+			],
+			"html": "<div id=\"dynamic-example\">\n\t<div class=\"dynamic-content\">\n\t\t<p>\n\t\t\tStart with the\n\t\t\t<a\n\t\t\t\thref=\"https://developer.mozilla.org/docs/Web/API/MutationObserver\"\n\t\t\t\t>MutationObserver documentation</a\n\t\t\t>.\n\t\t</p>\n\t</div>\n\t<div class=\"actions\" hidden=\"\">\n\t\t<button type=\"button\" id=\"add-link\">Add another link</button>\n\t\t<button type=\"button\" data-print=\"\">Open print dialog</button>\n\t</div>\n\t<output class=\"screen-only\" aria-live=\"polite\">\n\t\tLinks added: <span id=\"added-count\">0</span>\n\t</output>\n\n\t<print-link-list\n\t\tclass=\"styled-list\"\n\t\ttarget=\"#dynamic-example\"\n\t\theading=\"Further reading\"\n\t></print-link-list>\n\t<template id=\"additional-link\">\n\t\t<p>\n\t\t\tRead the\n\t\t\t<a\n\t\t\t\thref=\"https://developer.mozilla.org/docs/Web/API/CustomEvent#example\"\n\t\t\t\t>CustomEvent example</a\n\t\t\t>.\n\t\t</p>\n\t</template>\n</div>\n",
+			"styles": "#dynamic-example {\n\t--print-link-list-marker-font-size: 0.85em;\n}\n\n.styled-list {\n\t--print-link-list-margin: 1rem;\n}\n\n.styled-list::part(heading) {\n\tfont-family: ui-serif, Georgia, serif;\n}\n\n.styled-list::part(list) {\n\tfont-size: 9pt;\n}\n\n.styled-list::part(item) {\n\tmargin-block: 0.25em;\n}\n",
+			"behavior": "export function mount(root) {\n\tconst content = root.querySelector('.dynamic-content');\n\tconst template = root.querySelector('#additional-link');\n\tconst output = root.querySelector('#added-count');\n\tconst add = root.querySelector('#add-link');\n\tconst printButtons = [...root.querySelectorAll('[data-print]')];\n\tconst actions = [...root.querySelectorAll('.actions')];\n\tconst view = root.ownerDocument.defaultView;\n\tlet count = Number(output.textContent);\n\tlet active = true;\n\tconst addLink = () => {\n\t\tcontent.append(template.content.cloneNode(true));\n\t\toutput.textContent = String(++count);\n\t};\n\tconst print = () => view.print();\n\tadd.addEventListener('click', addLink);\n\tfor (const button of printButtons) button.addEventListener('click', print);\n\tview.customElements.whenDefined('print-link-list').then(() => {\n\t\tif (active) for (const group of actions) group.hidden = false;\n\t});\n\treturn () => {\n\t\tactive = false;\n\t\tadd.removeEventListener('click', addLink);\n\t\tfor (const button of printButtons)\n\t\t\tbutton.removeEventListener('click', print);\n\t};\n}\n",
+			"behaviorPath": "../examples/dynamic-links/behavior.js"
+		},
+		{
+			"id": "class-registration",
+			"title": "Register the class, then print",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Register the class, then print code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { PrintLinkListElement } from 'https://esm.sh/@aarongustafson/print-link-list@1.1.0/print-link-list.js?bundle&target=es2022';\n\n  if (!customElements.get('print-link-list')) {\n    customElements.define('print-link-list', PrintLinkListElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { PrintLinkListElement } from 'https://esm.sh/@aarongustafson/print-link-list@1.1.0/print-link-list.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('print-link-list')) {\n    customElements.define('print-link-list', PrintLinkListElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"reading\">\n  <p>\n    Read the\n    <a href=\"https://www.w3.org/TR/css-page-3/\">Paged Media specification</a\n    >.\n  </p>\n  <print-link-list target=\"#reading\"></print-link-list>\n</div>",
+					"marked": "&lt;div id=&quot;reading&quot;&gt;\n  &lt;p&gt;\n    Read the\n    &lt;a href=&quot;https://www.w3.org/TR/css-page-3/&quot;&gt;Paged Media specification&lt;/a\n    &gt;.\n  &lt;/p&gt;\n  <mark>&lt;print-link-list target=&quot;#reading&quot;&gt;&lt;/print-link-list&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<div id=\"reading\">\n\t<p>\n\t\tRead the\n\t\t<a href=\"https://www.w3.org/TR/css-page-3/\">Paged Media specification</a\n\t\t>.\n\t</p>\n\t<print-link-list target=\"#reading\"></print-link-list>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "helper-registration",
+			"title": "Load the helper, then print",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Load the helper, then print code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { definePrintLinkList } from 'https://unpkg.com/@aarongustafson/print-link-list@latest/define.js?module';\n\n  definePrintLinkList();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { definePrintLinkList } from 'https://unpkg.com/@aarongustafson/print-link-list@latest/define.js?module';\n\n  definePrintLinkList();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"reading\">\n  <p>\n    Read the\n    <a href=\"https://www.w3.org/TR/css-page-3/\">Paged Media specification</a\n    >.\n  </p>\n  <print-link-list target=\"#reading\"></print-link-list>\n</div>",
+					"marked": "&lt;div id=&quot;reading&quot;&gt;\n  &lt;p&gt;\n    Read the\n    &lt;a href=&quot;https://www.w3.org/TR/css-page-3/&quot;&gt;Paged Media specification&lt;/a\n    &gt;.\n  &lt;/p&gt;\n  <mark>&lt;print-link-list target=&quot;#reading&quot;&gt;&lt;/print-link-list&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<div id=\"reading\">\n\t<p>\n\t\tRead the\n\t\t<a href=\"https://www.w3.org/TR/css-page-3/\">Paged Media specification</a\n\t\t>.\n\t</p>\n\t<print-link-list target=\"#reading\"></print-link-list>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

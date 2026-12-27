@@ -1,0 +1,33 @@
+<div id="dynamic-example">
+	<div class="dynamic-content">
+		<p>
+			Start with the
+			<a
+				href="https://developer.mozilla.org/docs/Web/API/MutationObserver"
+				>MutationObserver documentation</a
+			>.
+		</p>
+	</div>
+	<div class="actions" hidden="">
+		<button type="button" id="add-link">Add another link</button>
+		<button type="button" data-print="">Open print dialog</button>
+	</div>
+	<output class="screen-only" aria-live="polite">
+		Links added: <span id="added-count">0</span>
+	</output>
+
+	<print-link-list
+		class="styled-list"
+		target="#dynamic-example"
+		heading="Further reading"
+	></print-link-list>
+	<template id="additional-link">
+		<p>
+			Read the
+			<a
+				href="https://developer.mozilla.org/docs/Web/API/CustomEvent#example"
+				>CustomEvent example</a
+			>.
+		</p>
+	</template>
+</div>

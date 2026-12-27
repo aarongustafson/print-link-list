@@ -1,0 +1,23 @@
+<div id="filtered-example">
+	<p>
+		<a href="mailto:hello@example.com?subject=Print%20demo"
+			>Email the team</a
+		>, <a href="tel:+15551234567">call support</a>, or
+		<a href="../README.md" download="">download the README</a>.
+	</p>
+	<p>
+		<a href="mailto:visible@example.com">visible@example.com</a>
+		already communicates its destination, and
+		<a href="#filtered-example">this local fragment</a>
+		does not help in print.
+	</p>
+	<nav data-print-link-list-ignore="">
+		<a href="https://example.com/account">Account navigation is opted out</a
+		>.
+	</nav>
+
+	<print-link-list
+		target="#filtered-example"
+		heading="Contact and downloads"
+	></print-link-list>
+</div>

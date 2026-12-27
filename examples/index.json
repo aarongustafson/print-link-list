@@ -1,0 +1,67 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/print-link-list",
+	"component": {
+		"package": "@aarongustafson/print-link-list",
+		"tagName": "print-link-list",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"print-link-list.js",
+		"custom-elements.json",
+		"README.md"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "<print-link-list> Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "content/index-introduction.html",
+			"notice": "content/index-notice.html",
+			"registration": "content/register-local.html",
+			"sections": [
+				{
+					"example": "default-links/example.json"
+				},
+				{
+					"example": "localized-labels/example.json"
+				},
+				{
+					"example": "filtered-destinations/example.json"
+				},
+				{
+					"example": "dynamic-links/example.json"
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "print-link-list via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "content/esm-introduction.html",
+			"notice": "content/esm-notice.html",
+			"registration": "class-registration/registration.html",
+			"sections": [
+				{
+					"example": "class-registration/example.json"
+				}
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "print-link-list via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "content/unpkg-introduction.html",
+			"notice": "content/unpkg-notice.html",
+			"registration": "helper-registration/registration.html",
+			"sections": [
+				{
+					"example": "helper-registration/example.json"
+				}
+			]
+		}
+	]
+}

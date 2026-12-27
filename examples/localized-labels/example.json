@@ -1,0 +1,20 @@
+{
+	"id": "localized-labels",
+	"title": "Localized labels",
+	"description": "description.html",
+	"lang": "es",
+	"dir": "ltr",
+	"labels": {
+		"code": "Código de etiquetas traducidas",
+		"live": "Ejemplo interactivo"
+	},
+	"live": {
+		"html": "example.html"
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html"
+		}
+	]
+}

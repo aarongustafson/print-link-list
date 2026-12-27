@@ -7,12 +7,12 @@
 		<link rel="stylesheet" href="./demo-shell.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
-	<body data-syntax-theme="github" data-demo-page="full">
+	<body data-demo-page="full" data-syntax-theme="github">
 		<a class="skip-link" href="#main">Skip to examples</a>
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;print-link-list&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				A deduplicated list of links and citations for printed web
 				pages. See the
 				<a
@@ -20,7 +20,7 @@
 					>README</a
 				>
 				for installation and API documentation.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/print-link-list/blob/main/README.md"
@@ -63,18 +63,24 @@
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
-
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting…"
 				data-failure-message="Code remains readable and selectable. Optional highlighting and Copy controls could not load."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load."
-				hidden
 			></p>
-
+			<p
+				id="component-status"
+				role="status"
+				data-failure-message="The numbered lists could not load. Original links and citations remain readable and printable."
+			>
+				Loading numbered lists. Original links and citations remain
+				readable and printable.
+			</p>
 			<div class="introduction note">
 				<p>
 					<strong>Printing the examples.</strong> Each example is
@@ -88,8 +94,10 @@
 					links and citations remain readable and printable; the
 					numbered destination lists require enhancement.
 				</p>
-				<div class="actions" hidden>
-					<button type="button" data-print>Open print dialog</button>
+				<div class="actions" hidden="">
+					<button type="button" data-print="">
+						Open print dialog
+					</button>
 				</div>
 			</div>
 
@@ -100,6 +108,7 @@
 					<code>target</code> is needed to scope this instance to its
 					containing demo block.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -110,61 +119,64 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Example code 1"
 								tabindex="0"
-							><code>&lt;div id="default-example"&gt;
+								aria-label="Example code 1"
+								data-language="html"
+							><code>&lt;div id=&quot;default-example&quot;&gt;
   &lt;p&gt;
     Read the
-    &lt;a href="https://alistapart.com/article/improvingprint/"&gt;
-      original article
-    &lt;/a&gt;.
+    &lt;a href=&quot;https://alistapart.com/article/improvingprint/&quot;
+      &gt;original article&lt;/a
+    &gt;
+    and explore the
+    &lt;a href=&quot;https://www.w3.org/TR/css-page-3/&quot;
+      &gt;CSS Paged Media specification&lt;/a
+    &gt;.
   &lt;/p&gt;
-  &lt;blockquote cite="https://www.w3.org/TR/css-page-3/"&gt;
-    Paged media has different presentation needs.
+  &lt;blockquote cite=&quot;https://www.w3.org/TR/css-page-3/&quot;&gt;
+    Paged media has different presentation needs than a continuous screen
+    canvas.
   &lt;/blockquote&gt;
 
-  <mark>&lt;print-link-list target="#default-example"&gt;</mark>
-  <mark>&lt;/print-link-list&gt;</mark>
+  <mark>&lt;print-link-list target=&quot;#default-example&quot;&gt;&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div
-							class="demo"
-							id="default-example"
-							data-demo-label="Live example"
-						>
-							<p>
-								Read the
-								<a
-									href="https://alistapart.com/article/improvingprint/"
-									>original article</a
+						<div class="demo" data-demo-label="Live example">
+							<div id="default-example">
+								<p>
+									Read the
+									<a
+										href="https://alistapart.com/article/improvingprint/"
+										>original article</a
+									>
+									and explore the
+									<a href="https://www.w3.org/TR/css-page-3/"
+										>CSS Paged Media specification</a
+									>.
+								</p>
+								<blockquote
+									cite="https://www.w3.org/TR/css-page-3/"
 								>
-								and explore the
-								<a href="https://www.w3.org/TR/css-page-3/"
-									>CSS Paged Media specification</a
-								>.
-							</p>
-							<blockquote
-								cite="https://www.w3.org/TR/css-page-3/"
-							>
-								Paged media has different presentation needs
-								than a continuous screen canvas.
-							</blockquote>
+									Paged media has different presentation needs
+									than a continuous screen canvas.
+								</blockquote>
 
-							<print-link-list
-								target="#default-example"
-							></print-link-list>
+								<print-link-list
+									target="#default-example"
+								></print-link-list>
+							</div>
 						</div>
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="localized-labels">
 				<h2>Localized labels</h2>
 				<p>
 					Translate both the list heading and the label before
 					citation superscripts.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -175,54 +187,62 @@
 							data-label="HTML"
 						>
 							<pre
+								tabindex="0"
+								aria-label="Código de etiquetas traducidas"
 								lang="es"
 								data-language="html"
-								aria-label="Código de etiquetas traducidas"
-								tabindex="0"
-							><code>&lt;div id="localized-example"&gt;
-  &lt;q cite="https://www.w3.org/WAI/fundamentals/accessibility-intro/"&gt;
-    La Web está diseñada fundamentalmente para todas las personas.
-  &lt;/q&gt;
+							><code>&lt;div id=&quot;localized-example&quot;&gt;
+  &lt;p&gt;
+    &lt;q cite=&quot;https://www.w3.org/WAI/fundamentals/accessibility-intro/&quot;
+      &gt;La Web está diseñada fundamentalmente para todas las personas&lt;/q
+    &gt;.
+  &lt;/p&gt;
+  &lt;p&gt;
+    Consulta la
+    &lt;a href=&quot;https://www.w3.org/WAI/fundamentals/accessibility-intro/&quot;
+      &gt;introducción a la accesibilidad web&lt;/a
+    &gt;.
+  &lt;/p&gt;
 
   <mark>&lt;print-link-list
-    target="#localized-example"
-    heading="Referencias"
-    label-source="Fuente"
-  &gt;</mark><mark>&lt;/print-link-list&gt;</mark>
+    target=&quot;#localized-example&quot;
+    heading=&quot;Referencias&quot;
+    label-source=&quot;Fuente&quot;
+  &gt;&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
 							class="demo"
-							id="localized-example"
-							lang="es"
 							data-demo-label="Ejemplo interactivo"
+							lang="es"
 						>
-							<p>
-								<q
-									cite="https://www.w3.org/WAI/fundamentals/accessibility-intro/"
-									>La Web está diseñada fundamentalmente para
-									todas las personas</q
-								>.
-							</p>
-							<p>
-								Consulta la
-								<a
-									href="https://www.w3.org/WAI/fundamentals/accessibility-intro/"
-									>introducción a la accesibilidad web</a
-								>.
-							</p>
+							<div id="localized-example">
+								<p>
+									<q
+										cite="https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+										>La Web está diseñada fundamentalmente
+										para todas las personas</q
+									>.
+								</p>
+								<p>
+									Consulta la
+									<a
+										href="https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+										>introducción a la accesibilidad web</a
+									>.
+								</p>
 
-							<print-link-list
-								target="#localized-example"
-								heading="Referencias"
-								label-source="Fuente"
-							></print-link-list>
+								<print-link-list
+									target="#localized-example"
+									heading="Referencias"
+									label-source="Fuente"
+								></print-link-list>
+							</div>
 						</div>
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="filtered-destinations">
 				<h2>Filtering and useful destinations</h2>
 				<p>
@@ -230,6 +250,7 @@
 					opted-out subtrees are ignored, while useful email,
 					telephone, and download destinations are included.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -240,75 +261,79 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Example code 3"
 								tabindex="0"
-							><code>&lt;div id="filtered-example"&gt;
-  &lt;a href="mailto:hello@example.com?subject=Print%20demo"&gt;
-    Email the team
-  &lt;/a&gt;
-  &lt;a href="tel:+15551234567"&gt;call support&lt;/a&gt;
-  &lt;a href="../README.md" download&gt;download the README&lt;/a&gt;
-  &lt;a href="#filtered-example"&gt;this local fragment&lt;/a&gt;
-
-  &lt;nav <mark>data-print-link-list-ignore</mark>&gt;
-    &lt;a href="https://example.com/account"&gt;
-      Account navigation is opted out
-    &lt;/a&gt;
+								aria-label="Example code 3"
+								data-language="html"
+							><code>&lt;div id=&quot;filtered-example&quot;&gt;
+  &lt;p&gt;
+    &lt;a href=&quot;mailto:hello@example.com?subject=Print%20demo&quot;
+      &gt;Email the team&lt;/a
+    &gt;, &lt;a href=&quot;tel:+15551234567&quot;&gt;call support&lt;/a&gt;, or
+    &lt;a href=&quot;../README.md&quot; download=&quot;&quot;&gt;download the README&lt;/a&gt;.
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;a href=&quot;mailto:visible@example.com&quot;&gt;visible@example.com&lt;/a&gt;
+    already communicates its destination, and
+    &lt;a href=&quot;#filtered-example&quot;&gt;this local fragment&lt;/a&gt;
+    does not help in print.
+  &lt;/p&gt;
+  &lt;nav data-print-link-list-ignore=&quot;&quot;&gt;
+    &lt;a href=&quot;https://example.com/account&quot;&gt;Account navigation is opted out&lt;/a
+    &gt;.
   &lt;/nav&gt;
 
   <mark>&lt;print-link-list
-    target="#filtered-example"
-    heading="Contact and downloads"
-  &gt;</mark><mark>&lt;/print-link-list&gt;</mark>
+    target=&quot;#filtered-example&quot;
+    heading=&quot;Contact and downloads&quot;
+  &gt;&lt;/print-link-list&gt;</mark>
 &lt;/div&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div
-							class="demo"
-							id="filtered-example"
-							data-demo-label="Live example"
-						>
-							<p>
-								<a
-									href="mailto:hello@example.com?subject=Print%20demo"
-									>Email the team</a
-								>, <a href="tel:+15551234567">call support</a>,
-								or
-								<a href="../README.md" download
-									>download the README</a
-								>.
-							</p>
-							<p>
-								<a href="mailto:visible@example.com"
-									>visible@example.com</a
-								>
-								already communicates its destination, and
-								<a href="#filtered-example"
-									>this local fragment</a
-								>
-								does not help in print.
-							</p>
-							<nav data-print-link-list-ignore>
-								<a href="https://example.com/account"
-									>Account navigation is opted out</a
-								>.
-							</nav>
+						<div class="demo" data-demo-label="Live example">
+							<div id="filtered-example">
+								<p>
+									<a
+										href="mailto:hello@example.com?subject=Print%20demo"
+										>Email the team</a
+									>,
+									<a href="tel:+15551234567">call support</a>,
+									or
+									<a href="../README.md" download=""
+										>download the README</a
+									>.
+								</p>
+								<p>
+									<a href="mailto:visible@example.com"
+										>visible@example.com</a
+									>
+									already communicates its destination, and
+									<a href="#filtered-example"
+										>this local fragment</a
+									>
+									does not help in print.
+								</p>
+								<nav data-print-link-list-ignore="">
+									<a href="https://example.com/account"
+										>Account navigation is opted out</a
+									>.
+								</nav>
 
-							<print-link-list
-								target="#filtered-example"
-								heading="Contact and downloads"
-							></print-link-list>
+								<print-link-list
+									target="#filtered-example"
+									heading="Contact and downloads"
+								></print-link-list>
+							</div>
 						</div>
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="dynamic-links">
 				<h2>Dynamic content and print styling</h2>
 				<p>
 					The target is observed for changes. This instance also
 					customizes marker sizing and shadow parts for print.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -319,112 +344,164 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Example code 4"
 								tabindex="0"
-							><code>&lt;style&gt;
-  #dynamic-example {
-    <mark>--print-link-list-marker-font-size: 0.85em;</mark>
-  }
-  .styled-list {
-    <mark>--print-link-list-margin: 1rem;</mark>
-  }
-  <mark>.styled-list::part(heading)</mark> {
-    font-family: ui-serif, Georgia, serif;
-  }
+								aria-label="Example code 4"
+								data-language="html"
+							><code>&lt;div id=&quot;dynamic-example&quot;&gt;
+  &lt;div class=&quot;dynamic-content&quot;&gt;
+    &lt;p&gt;
+      Start with the
+      &lt;a
+        href=&quot;https://developer.mozilla.org/docs/Web/API/MutationObserver&quot;
+        &gt;MutationObserver documentation&lt;/a
+      &gt;.
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;actions&quot; hidden=&quot;&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;add-link&quot;&gt;Add another link&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-print=&quot;&quot;&gt;Open print dialog&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;output class=&quot;screen-only&quot; aria-live=&quot;polite&quot;&gt;
+    Links added: &lt;span id=&quot;added-count&quot;&gt;0&lt;/span&gt;
+  &lt;/output&gt;
+
+  <mark>&lt;print-link-list
+    class=&quot;styled-list&quot;
+    target=&quot;#dynamic-example&quot;
+    heading=&quot;Further reading&quot;
+  &gt;&lt;/print-link-list&gt;</mark>
+  &lt;template id=&quot;additional-link&quot;&gt;
+    &lt;p&gt;
+      Read the
+      &lt;a
+        href=&quot;https://developer.mozilla.org/docs/Web/API/CustomEvent#example&quot;
+        &gt;CustomEvent example&lt;/a
+      &gt;.
+    &lt;/p&gt;
+  &lt;/template&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+<mark>#dynamic-example {
+  --print-link-list-marker-font-size: 0.85em;
+}
+
+.styled-list {
+  --print-link-list-margin: 1rem;
+}
+
+.styled-list::part(heading) {
+  font-family: ui-serif, Georgia, serif;
+}
+
+.styled-list::part(list) {
+  font-size: 9pt;
+}
+
+.styled-list::part(item) {
+  margin-block: 0.25em;
+}</mark>
 &lt;/style&gt;
 
-&lt;div id="dynamic-example"&gt;
-  &lt;!-- Links added here are included automatically. --&gt;
-  &lt;a href="https://developer.mozilla.org/docs/Web/API/MutationObserver"&gt;
-    MutationObserver documentation
-  &lt;/a&gt;
-  <mark>&lt;print-link-list
-    class="styled-list"
-    target="#dynamic-example"
-    heading="Further reading"
-  &gt;</mark><mark>&lt;/print-link-list&gt;</mark>
-&lt;/div&gt;</code></pre>
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const content = root.querySelector('.dynamic-content');
+  const template = root.querySelector('#additional-link');
+  const output = root.querySelector('#added-count');
+  const add = root.querySelector('#add-link');
+  const printButtons = [...root.querySelectorAll('[data-print]')];
+  const actions = [...root.querySelectorAll('.actions')];
+  const view = root.ownerDocument.defaultView;
+  let count = Number(output.textContent);
+  let active = true;
+  const addLink = () =&gt; {
+    content.append(template.content.cloneNode(true));
+    output.textContent = String(++count);
+  };
+  const print = () =&gt; view.print();
+  add.addEventListener('click', addLink);
+  for (const button of printButtons) button.addEventListener('click', print);
+  view.customElements.whenDefined('print-link-list').then(() =&gt; {
+    if (active) for (const group of actions) group.hidden = false;
+  });
+  return () =&gt; {
+    active = false;
+    add.removeEventListener('click', addLink);
+    for (const button of printButtons)
+      button.removeEventListener('click', print);
+  };
+}</mark>
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div
-							class="demo"
-							id="dynamic-example"
-							data-demo-label="Live example"
-						>
-							<div class="dynamic-content">
-								<p>
-									Start with the
-									<a
-										href="https://developer.mozilla.org/docs/Web/API/MutationObserver"
-										>MutationObserver documentation</a
-									>.
-								</p>
-							</div>
-							<div class="actions" hidden>
-								<button type="button" id="add-link">
-									Add another link
-								</button>
-								<button type="button" data-print>
-									Open print dialog
-								</button>
-							</div>
-							<output class="screen-only" aria-live="polite">
-								Links added: <span id="added-count">0</span>
-							</output>
+						<div class="demo" data-demo-label="Live example">
+							<div id="dynamic-example">
+								<div class="dynamic-content">
+									<p>
+										Start with the
+										<a
+											href="https://developer.mozilla.org/docs/Web/API/MutationObserver"
+											>MutationObserver documentation</a
+										>.
+									</p>
+								</div>
+								<div class="actions" hidden="">
+									<button type="button" id="add-link">
+										Add another link
+									</button>
+									<button type="button" data-print="">
+										Open print dialog
+									</button>
+								</div>
+								<output class="screen-only" aria-live="polite">
+									Links added: <span id="added-count">0</span>
+								</output>
 
-							<print-link-list
-								class="styled-list"
-								target="#dynamic-example"
-								heading="Further reading"
-							></print-link-list>
+								<print-link-list
+									class="styled-list"
+									target="#dynamic-example"
+									heading="Further reading"
+								></print-link-list>
+								<template id="additional-link">
+									<p>
+										Read the
+										<a
+											href="https://developer.mozilla.org/docs/Web/API/CustomEvent#example"
+											>CustomEvent example</a
+										>.
+									</p>
+								</template>
+							</div>
 						</div>
 					</tabbed-interface>
 				</div>
 			</section>
 		</main>
-
 		<footer>
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
 			</p>
 		</footer>
-
-		<script src="../define.js" type="module"></script>
-		<template id="additional-link">
-			<p>
-				Read the
-				<a
-					href="https://developer.mozilla.org/docs/Web/API/CustomEvent#example"
-					>CustomEvent example</a
-				>.
-			</p>
-		</template>
 		<script type="module">
-			await customElements.whenDefined('print-link-list');
-			for (const actions of document.querySelectorAll('.actions')) {
+			const status = document.getElementById('component-status');
+			try {
+				await import('../define.js');
+				status.hidden = true;
+				const actions = document.querySelector(
+					'.introduction .actions',
+				);
 				actions.hidden = false;
-			}
-			const dynamicContent = document.querySelector('.dynamic-content');
-			let dynamicLinkCount = 0;
-
-			document
-				.querySelector('#add-link')
-				.addEventListener('click', () => {
-					dynamicLinkCount += 1;
-					dynamicContent.append(
-						document
-							.querySelector('#additional-link')
-							.content.cloneNode(true),
-					);
-					document.querySelector('#added-count').textContent =
-						String(dynamicLinkCount);
-				});
-
-			for (const button of document.querySelectorAll('[data-print]')) {
-				button.addEventListener('click', () => window.print());
+				actions
+					.querySelector('[data-print]')
+					.addEventListener('click', () => window.print());
+			} catch (error) {
+				console.error('Print link lists could not load.', error);
+				status.textContent = status.dataset.failureMessage;
 			}
 		</script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

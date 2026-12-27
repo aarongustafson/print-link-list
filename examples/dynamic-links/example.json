@@ -1,0 +1,33 @@
+{
+	"id": "dynamic-links",
+	"title": "Dynamic content and print styling",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mount"
+		},
+		"styles": ["styles.css"]
+	},
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html"
+		},
+		{
+			"file": "styles.css",
+			"language": "css"
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript"
+		}
+	]
+}
