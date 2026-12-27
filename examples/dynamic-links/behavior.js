@@ -5,7 +5,7 @@ export function mount(root) {
 	const add = root.querySelector('#add-link');
 	const printButtons = [...root.querySelectorAll('[data-print]')];
 	const actions = [...root.querySelectorAll('.actions')];
-	const view = root.ownerDocument.defaultView;
+	const view = (root.ownerDocument || root).defaultView;
 	let count = Number(output.textContent);
 	let active = true;
 	const addLink = () => {

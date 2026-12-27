@@ -1,5 +1,36 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { serveDemo } from './demo-fixture.js';
+
+test('the copied dynamic snippet supports its Document-root setup and native print button', async ({
+	page,
+}) => {
+	const html = await readFile(
+		new URL('../../demo/index.html', import.meta.url),
+		'utf8',
+	);
+	await serveDemo(page, {
+		transformHtml: () =>
+			'<!doctype html><title>Copied print example</title>',
+	});
+	await page.goto('http://code-demo.test/demo/index.html');
+	const snippet = await page.evaluate((source) => {
+		const document = new DOMParser().parseFromString(source, 'text/html');
+		return document.querySelector('#dynamic-links pre code').textContent;
+	}, html);
+	await page.setContent(snippet);
+	await page.evaluate(async () => {
+		await import(new URL('../define.js', location.href).href);
+		window.printCalls = 0;
+		window.print = () => window.printCalls++;
+	});
+	const add = page.getByRole('button', { name: 'Add another link' });
+	await add.click();
+	await expect(page.locator('#added-count')).toHaveText('1');
+	await expect(page.locator('.dynamic-content p')).toHaveCount(2);
+	await page.getByRole('button', { name: 'Open print dialog' }).click();
+	expect(await page.evaluate(() => window.printCalls)).toBe(1);
+});
 
 test('dynamic example cleanup prevents duplicate handlers when remounted', async ({
 	page,
