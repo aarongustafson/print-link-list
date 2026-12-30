@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/print-link-list",
 		"tagName": "print-link-list",
 		"registrationExport": "./define.js",
-		"version": "1.1.0"
+		"version": "1.2.0"
 	},
 	"styles": ".actions {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tgap: 0.75rem;\n\tmargin-block: 1rem;\n}\n\n.actions[hidden] {\n\tdisplay: none;\n}\n\n.actions button {\n\tbackground: ButtonFace;\n\tborder: 1px solid ButtonText;\n\tborder-radius: 4px;\n\tcolor: ButtonText;\n\tcursor: pointer;\n\tfont: inherit;\n\tpadding: 0.5rem 0.75rem;\n}\n\n.actions button:hover {\n\ttext-decoration: underline;\n}\n\n@media print {\n\t:root,\n\t[data-syntax-theme] {\n\t\tcolor-scheme: light;\n\t}\n\n\tbody[data-demo-page='full'],\n\t.demo {\n\t\tbackground: white;\n\t\tcolor: black;\n\t}\n\n\tbody[data-demo-page='full'] {\n\t\tcolor-scheme: light;\n\t\tmax-width: none;\n\t\tpadding: 0;\n\t}\n\n\theader,\n\t.introduction,\n\t.actions,\n\t.demo-section > p,\n\tfooter,\n\t.screen-only {\n\t\tdisplay: none;\n\t}\n\n\t.demo-section,\n\t.demo {\n\t\tborder: 0;\n\t\tpadding: 0;\n\t}\n\n\ta:any-link {\n\t\tcolor: inherit;\n\t}\n}\n",
 	"publicFiles": [
@@ -134,8 +134,8 @@
 				{
 					"file": "registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { PrintLinkListElement } from 'https://esm.sh/@aarongustafson/print-link-list@1.1.0/print-link-list.js?bundle&target=es2022';\n\n  if (!customElements.get('print-link-list')) {\n    customElements.define('print-link-list', PrintLinkListElement);\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { PrintLinkListElement } from 'https://esm.sh/@aarongustafson/print-link-list@1.1.0/print-link-list.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('print-link-list')) {\n    customElements.define('print-link-list', PrintLinkListElement);\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { PrintLinkListElement } from 'https://esm.sh/@aarongustafson/print-link-list@1.2.0/print-link-list.js?bundle&target=es2022';\n\n  if (!customElements.get('print-link-list')) {\n    customElements.define('print-link-list', PrintLinkListElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { PrintLinkListElement } from 'https://esm.sh/@aarongustafson/print-link-list@1.2.0/print-link-list.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('print-link-list')) {\n    customElements.define('print-link-list', PrintLinkListElement);\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "example.html",
